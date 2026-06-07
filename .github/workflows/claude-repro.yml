@@ -1,0 +1,16 @@
+name: Claude Token Repro
+on:
+  issue_comment:
+    types: [created]
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          trigger-phrase: '@claude'
